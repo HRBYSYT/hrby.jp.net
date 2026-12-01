@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>RatioKit｜動画編集・デザインのための無料ツール</title>
+<meta name="description" content="RatioKit は、動画編集やデザインの作業で役立つ無料のWebツールと解説記事を公開しています。アスペクト比・解像度の計算ツールや、YouTube・Instagram・TikTok向けのサイズ解説など。">
+<link rel="canonical" href="https://hrby.jp.net/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RatioKit">
+<meta property="og:title" content="RatioKit｜動画編集・デザインのための無料ツール">
+<meta property="og:description" content="動画編集やデザインで役立つ無料のWebツールと解説記事。">
+<meta property="og:url" content="https://hrby.jp.net/">
+<meta property="og:locale" content="ja_JP">
+<!-- シェア画像：専用の画像を作ったら ogp.png を差し替えてください（1200 × 630 px） -->
+<meta property="og:image" content="https://hrby.jp.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hrby.jp.net/ogp.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "RatioKit",
+  "url": "https://hrby.jp.net/",
+  "inLanguage": "ja",
+  "publisher": { "@type": "Organization", "name": "RatioKit", "url": "https://hrby.jp.net/" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0b0d; --surface: #141417; --surface-2: #1b1b1f;
+    --border: rgba(255,255,255,.07); --border-strong: rgba(255,255,255,.14);
+    --text: #f2f2f5; --body: #c4c4cc; --muted: #8d8d96; --faint: #5c5c64;
+    --accent: #0a84ff; --accent-soft: rgba(10,132,255,.14);
+    --radius: 16px; --radius-sm: 10px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--body);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
+    font-size: 15.5px; line-height: 1.8; -webkit-font-smoothing: antialiased;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 880px; margin: 0 auto; }
+
+  .site-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 16px; border-bottom: 1px solid var(--border); }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 16px; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  .site-head nav a { color: var(--muted); text-decoration: none; font-size: 13px; padding: 8px 10px; border-radius: 8px; }
+  .site-head nav a:hover { color: var(--text); background: var(--surface-2); }
+
+  .hero { padding: 56px 0 40px; }
+  .hero h1 { color: var(--text); font-size: clamp(22px, 6.1vw, 40px); line-height: 1.3; letter-spacing: -.02em; margin: 0 0 14px; font-weight: 700; }
+  .hero p { margin: 0; max-width: 560px; color: var(--muted); font-size: 16px; }
+
+  h2 { color: var(--text); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 48px 0 14px; color: var(--muted); }
+
+  .app {
+    display: grid; grid-template-columns: auto 1fr; gap: 18px 20px; align-items: center;
+    background: linear-gradient(135deg, var(--accent-soft), transparent 60%), var(--surface);
+    border: 1px solid var(--border-strong); border-radius: var(--radius);
+    padding: 22px; text-decoration: none; transition: border-color .15s, transform .15s;
+  }
+  .app:hover { border-color: rgba(10,132,255,.5); }
+  .app-icon { width: 64px; height: 64px; border-radius: 15px; display: block; }
+  .app b { display: block; color: var(--text); font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .app span { display: block; color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .app .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+  .app .tags i { font-style: normal; font-size: 12px; color: var(--body); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; }
+  .app .go { grid-column: 1 / -1; color: var(--accent); font-size: 14px; font-weight: 600; }
+  @media (min-width: 620px) { .app .tags { grid-column: 2; } .app .go { grid-column: 2; } }
+
+  .posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  @media (min-width: 720px) { .posts { grid-template-columns: 1fr 1fr; } }
+  .posts a { display: block; height: 100%; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font-size: 14.5px; line-height: 1.6; transition: border-color .15s, background .15s; }
+  .posts a:hover { border-color: var(--border-strong); background: var(--surface-2); }
+  .more { margin: 12px 0 0; font-size: 14px; }
+  .more a { text-decoration: none; }
+
+  .about { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
+  .about p { margin: 0 0 10px; }
+  .about p:last-child { margin: 0; }
+
+  .site-footer { margin-top: 64px; padding: 24px 0 8px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 12.5px; color: var(--faint); }
+  .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 -10px; }
+  .site-footer nav a { color: var(--muted); text-decoration: none; padding: 8px 10px; border-radius: 8px; }
+  .site-footer nav a:hover { color: var(--text); background: var(--surface-2); }
+  @media (max-width: 519px) { .site-footer { flex-direction: column-reverse; align-items: flex-start; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">RatioKit</a>
+    <nav aria-label="メイン"><a href="#apps">ツール</a><a href="#articles">記事</a><a href="#about">運営者</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1>動画編集とデザインの<br>「ちょっと面倒」を、すぐ解決。</h1>
+    <p>RatioKit は、動画編集やデザインの作業で役立つ無料の Web ツールと、制作で迷いやすいポイントの解説記事を公開しています。インストール不要で、スマホからもパソコンからも使えます。</p>
+  </section>
+
+  <h2 id="apps">ツール</h2>
+  <!-- ツールを追加したら、この <a class="app"> をコピーして並べる -->
+  <a class="app" href="https://aspect.hrby.jp.net/">
+    <img class="app-icon" src="/favicon.svg" alt="" width="64" height="64">
+    <div>
+      <b>アスペクト比計算ツール</b>
+      <span>幅・高さからアスペクト比を自動計算。比率を固定したままの解像度変換や、YouTube・ショート動画・Instagram 向けのプリセット、プレビュー、ワンクリックコピーに対応しています。</span>
+    </div>
+    <div class="tags"><i>16:9</i><i>9:16</i><i>4:5</i><i>2.39:1</i><i>解像度変換</i></div>
+    <div class="go">ツールを開く →</div>
+  </a>
+
+  <h2 id="articles">解説記事</h2>
+  <ul class="posts">
+    <li><a href="https://aspect.hrby.jp.net/articles/youtube-shorts-resolution/">YouTubeショートの最適な解像度と書き出し設定</a></li>
+    <li><a href="https://aspect.hrby.jp.net/articles/instagram-sizes/">Instagram投稿サイズまとめ（フィード・リール・ストーリーズ）</a></li>
+    <li><a href="https://aspect.hrby.jp.net/articles/tiktok-video-size/">TikTokの動画サイズと書き出し設定</a></li>
+    <li><a href="https://aspect.hrby.jp.net/articles/x-twitter-sizes/">X（旧Twitter）の画像・動画サイズまとめ</a></li>
+    <li><a href="https://aspect.hrby.jp.net/articles/youtube-thumbnail-size/">YouTubeサムネイルの最適なサイズと作り方</a></li>
+    <li><a href="https://aspect.hrby.jp.net/articles/16-9-vs-9-16/">16:9と9:16の違いと使い分け</a></li>
+    <li><a href="https://aspect.hrby.jp.net/articles/resolution-basics/">4K・フルHD・HDの違い（解像度の基本）</a></li>
+    <li><a href="https://aspect.hrby.jp.net/articles/cinemascope/">シネスコ（2.39:1）とは？映画っぽい比率の作り方</a></li>
+    <li><a href="https://aspect.hrby.jp.net/articles/davinci-resolve-timeline-resolution/">DaVinci Resolveでタイムライン解像度を変える方法</a></li>
+    <li><a href="https://aspect.hrby.jp.net/articles/remove-black-bars/">動画の黒帯が入る原因と消し方</a></li>
+  </ul>
+  <p class="more"><a href="https://aspect.hrby.jp.net/articles/">記事一覧を見る →</a></p>
+
+  <h2 id="about">運営者について</h2>
+  <div class="about">
+    <p><strong style="color:var(--text)">RatioKit</strong> は、映像制作やデザインの現場で「毎回調べている」「計算が面倒」と感じる作業を、すぐに片付けられる小さなツールとして公開しているサイトです。</p>
+    <p>ツールはすべて無料で、入力した内容はお使いのブラウザの中だけで処理され、サーバーに送信・保存されることはありません。ご意見・ご要望・不具合のご報告は、お問い合わせフォームからお気軽にお寄せください。</p>
+  </div>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 RatioKit</small>
+    <nav aria-label="サイト情報">
+      <a href="https://aspect.hrby.jp.net/#privacy">プライバシーポリシー</a>
+      <a href="https://aspect.hrby.jp.net/#disclaimer">免責事項</a>
+      <a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>
