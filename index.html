@@ -29,7 +29,7 @@
   "name": "RatioKit",
   "url": "https://hrby.jp.net/",
   "inLanguage": "ja",
-  "publisher": { "@type": "Organization", "name": "RatioKit", "url": "https://hrby.jp.net/" }
+  "publisher": { "@type": "Organization", "name": "HRBY Tools", "url": "https://hrby.jp.net/" }
 }
 </script>
 <style>
@@ -83,6 +83,7 @@
   @media (min-width: 720px) { .posts { grid-template-columns: 1fr 1fr; } }
   .posts a { display: block; height: 100%; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font-size: 14.5px; line-height: 1.6; transition: border-color .15s, background .15s; }
   .posts a:hover { border-color: var(--border-strong); background: var(--surface-2); }
+  .posts small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
   .more { margin: 12px 0 0; font-size: 14px; }
   .more a { text-decoration: none; }
 
@@ -101,7 +102,7 @@
 <div class="wrap">
   <header class="site-head">
     <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">RatioKit</a>
-    <nav aria-label="メイン"><a href="#apps">ツール</a><a href="#articles">記事</a><a href="#about">運営者</a></nav>
+    <nav aria-label="メイン"><a href="#apps">ツール</a><a href="#articles">記事</a><a href="#other-tools">ほか</a><a href="#about">運営者</a></nav>
   </header>
 
   <section class="hero">
@@ -136,14 +137,22 @@
   </ul>
   <p class="more"><a href="https://aspect.hrby.jp.net/articles/">記事一覧を見る →</a></p>
 
+  <h2 id="other-tools">運営者のほかのツール</h2>
+  <!-- RatioKit（動画編集・デザイン）とは別ジャンルのツール。同じ運営者（HRBY Tools）のものとして小さく紹介する -->
+  <ul class="posts">
+    <li><a href="https://rsvp.hrby.jp.net/">出欠確認ツール<small>登録不要・LINEで共有。参加・未定・欠席の集計や会費の集金チェックに</small></a></li>
+    <li><a href="https://rsvp.hrby.jp.net/schedule/">日程調整ツール<small>候補日に〇△×で回答。決まったらそのまま出欠確認へ</small></a></li>
+    <li><a href="https://rsvp.hrby.jp.net/warikan/">割り勘・精算ツール<small>立て替えを記録すると、誰が誰にいくら払うかを自動計算</small></a></li>
+  </ul>
+
   <h2 id="about">運営者について</h2>
   <div class="about">
-    <p><strong style="color:var(--text)">RatioKit</strong> は、映像制作やデザインの現場で「毎回調べている」「計算が面倒」と感じる作業を、すぐに片付けられる小さなツールとして公開しているサイトです。</p>
-    <p>ツールはすべて無料で、入力した内容はお使いのブラウザの中だけで処理され、サーバーに送信・保存されることはありません。ご意見・ご要望・不具合のご報告は、お問い合わせフォームからお気軽にお寄せください。</p>
+    <p><strong style="color:var(--text)">RatioKit</strong> は、映像制作やデザインの現場で「毎回調べている」「計算が面倒」と感じる作業を、すぐに片付けられる小さなツールとして公開しているサイトです。運営は <strong style="color:var(--text)">HRBY Tools</strong> です。</p>
+    <p>RatioKit のツールはすべて無料で、入力した内容はお使いのブラウザの中だけで処理され、サーバーに送信・保存されることはありません（「運営者のほかのツール」は、それぞれのページのプライバシーポリシーをご確認ください）。ご意見・ご要望・不具合のご報告は、お問い合わせフォームからお気軽にお寄せください。</p>
   </div>
 
   <footer class="site-footer">
-    <small>&copy; 2026 RatioKit</small>
+    <small>&copy; 2026 RatioKit（運営：HRBY Tools）</small>
     <nav aria-label="サイト情報">
       <a href="https://aspect.hrby.jp.net/#privacy">プライバシーポリシー</a>
       <a href="https://aspect.hrby.jp.net/#disclaimer">免責事項</a>
