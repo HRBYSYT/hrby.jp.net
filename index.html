@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#1d1e21">
 <title>RatioKit｜動画編集・デザインのための無料ツール</title>
 <meta name="description" content="RatioKit は、動画編集やデザインの作業で役立つ無料のWebツールと解説記事を公開しています。アスペクト比・解像度の計算ツールや、YouTube・Instagram・TikTok向けのサイズ解説など。">
 <link rel="canonical" href="https://hrby.jp.net/">
@@ -32,70 +32,100 @@
   "publisher": { "@type": "Organization", "name": "HRBY Tools", "url": "https://hrby.jp.net/" }
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap">
 <style>
+  /* RatioKit トークン：グレーディング室の中間グレー × 紙の白 × ガイドの黄色（黄色は枠・ガイドの意味でだけ使う） */
   :root {
-    --bg: #0b0b0d; --surface: #141417; --surface-2: #1b1b1f;
-    --border: rgba(255,255,255,.07); --border-strong: rgba(255,255,255,.14);
-    --text: #f2f2f5; --body: #c4c4cc; --muted: #8d8d96; --faint: #5c5c64;
-    --accent: #0a84ff; --accent-soft: rgba(10,132,255,.14);
-    --radius: 16px; --radius-sm: 10px;
+    --suite: #1d1e21; --panel: #25262a; --raised: #2e3034; --monitor: #131416;
+    --line: rgba(236,234,228,.09); --line-strong: rgba(236,234,228,.18);
+    --paper: #eceae4; --body: #cfccc4; --muted: #a3a19a; --faint: #75746e;
+    --guide: #f2c94c; --guide-soft: rgba(242,201,76,.13);
+    --r-lg: 14px; --r: 9px;
+    --font: "IBM Plex Sans JP", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+    --text: var(--paper);
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
-    background: var(--bg); color: var(--body);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
-    font-size: 15.5px; line-height: 1.8; -webkit-font-smoothing: antialiased;
+    background: var(--suite); color: var(--body);
+    font-family: var(--font); font-size: 15.5px; line-height: 1.85; letter-spacing: .02em;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
     padding: max(16px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
   }
-  a { color: var(--accent); }
-  .wrap { max-width: 880px; margin: 0 auto; }
+  a { color: var(--paper); }
+  :focus-visible { outline: 2px solid var(--guide); outline-offset: 2px; }
+  .wrap { max-width: 960px; margin: 0 auto; }
 
-  .site-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 16px; border-bottom: 1px solid var(--border); }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 16px; }
+  .site-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 18px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--paper); text-decoration: none; font-weight: 600; font-size: 16px; letter-spacing: .01em; flex: none; }
   .brand img { width: 28px; height: 28px; border-radius: 7px; }
-  .site-head nav a { color: var(--muted); text-decoration: none; font-size: 13px; padding: 8px 10px; border-radius: 8px; }
-  .site-head nav a:hover { color: var(--text); background: var(--surface-2); }
+  .site-head nav { display: flex; flex-wrap: wrap; justify-content: flex-end; margin-right: -10px; }
+  .site-head nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; padding: 8px 10px; border-radius: 8px; }
+  .site-head nav a:hover { color: var(--paper); background: var(--panel); }
+  @media (max-width: 459px) { .site-head nav a[href="#other-tools"] { display: none; } }
 
-  .hero { padding: 56px 0 40px; }
-  .hero h1 { color: var(--text); font-size: clamp(22px, 6.1vw, 40px); line-height: 1.3; letter-spacing: -.02em; margin: 0 0 14px; font-weight: 700; }
-  .hero p { margin: 0; max-width: 560px; color: var(--muted); font-size: 16px; }
-
-  h2 { color: var(--text); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 48px 0 14px; color: var(--muted); }
-
-  .app {
-    display: grid; grid-template-columns: auto 1fr; gap: 18px 20px; align-items: center;
-    background: linear-gradient(135deg, var(--accent-soft), transparent 60%), var(--surface);
-    border: 1px solid var(--border-strong); border-radius: var(--radius);
-    padding: 22px; text-decoration: none; transition: border-color .15s, transform .15s;
+  /* ヒーロー：ビューファインダーの枠が一度だけ比率を巡って 16:9 に落ち着く */
+  .hero { display: grid; gap: 36px; align-items: center; padding: 56px 0 24px; }
+  @media (min-width: 800px) { .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; padding: 80px 0 40px; } }
+  .hero h1 { color: var(--paper); font-size: clamp(26px, 6.4vw, 42px); line-height: 1.4; letter-spacing: .01em; margin: 0 0 18px; font-weight: 600; }
+  .hero p { margin: 0; max-width: 34em; color: var(--muted); font-size: 16px; }
+  .viewer { position: relative; height: 260px; border-radius: var(--r-lg); background: var(--monitor); display: grid; place-items: center; }
+  .vf {
+    position: relative; display: grid; place-items: center;
+    background: radial-gradient(120% 90% at 30% 20%, #2b2d32 0%, #1f2024 55%, #18191c 100%);
+    box-shadow: 0 0 0 1px rgba(236,234,228,.28);
+    transition: width .55s cubic-bezier(.65,0,.35,1), height .55s cubic-bezier(.65,0,.35,1);
   }
-  .app:hover { border-color: rgba(10,132,255,.5); }
+  .vf::before {
+    content: ""; position: absolute; inset: -6px; pointer-events: none;
+    --c: var(--guide); --l: 18px; --t: 2px;
+    background:
+      linear-gradient(var(--c),var(--c)) top left / var(--l) var(--t) no-repeat,
+      linear-gradient(var(--c),var(--c)) top left / var(--t) var(--l) no-repeat,
+      linear-gradient(var(--c),var(--c)) top right / var(--l) var(--t) no-repeat,
+      linear-gradient(var(--c),var(--c)) top right / var(--t) var(--l) no-repeat,
+      linear-gradient(var(--c),var(--c)) bottom left / var(--l) var(--t) no-repeat,
+      linear-gradient(var(--c),var(--c)) bottom left / var(--t) var(--l) no-repeat,
+      linear-gradient(var(--c),var(--c)) bottom right / var(--l) var(--t) no-repeat,
+      linear-gradient(var(--c),var(--c)) bottom right / var(--t) var(--l) no-repeat;
+  }
+  .vf b { color: var(--paper); font-weight: 500; font-size: 22px; letter-spacing: .02em; }
+
+  h2 { color: var(--paper); font-size: 20px; font-weight: 600; margin: 72px 0 6px; letter-spacing: .01em; line-height: 1.5; }
+  .sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+
+  /* 主役のツール */
+  .app { display: grid; gap: 20px; align-items: center; padding: 24px; background: var(--panel); border-radius: var(--r-lg); text-decoration: none; }
+  @media (min-width: 640px) { .app { grid-template-columns: auto 1fr auto; } }
   .app-icon { width: 64px; height: 64px; border-radius: 15px; display: block; }
-  .app b { display: block; color: var(--text); font-size: 18px; font-weight: 600; margin-bottom: 4px; }
-  .app span { display: block; color: var(--muted); font-size: 14px; line-height: 1.7; }
-  .app .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
-  .app .tags i { font-style: normal; font-size: 12px; color: var(--body); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; }
-  .app .go { grid-column: 1 / -1; color: var(--accent); font-size: 14px; font-weight: 600; }
-  @media (min-width: 620px) { .app .tags { grid-column: 2; } .app .go { grid-column: 2; } }
+  .app b { display: block; color: var(--paper); font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .app span { display: block; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+  .app .go { justify-self: start; color: var(--paper); font-size: 14.5px; font-weight: 600; padding: 11px 20px; border-radius: var(--r); box-shadow: inset 0 0 0 1.5px var(--guide); white-space: nowrap; transition: background .15s, color .15s; }
+  .app:hover .go { background: var(--guide); color: var(--suite); }
 
-  .posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  @media (min-width: 720px) { .posts { grid-template-columns: 1fr 1fr; } }
-  .posts a { display: block; height: 100%; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font-size: 14.5px; line-height: 1.6; transition: border-color .15s, background .15s; }
-  .posts a:hover { border-color: var(--border-strong); background: var(--surface-2); }
-  .posts small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
-  .more { margin: 12px 0 0; font-size: 14px; }
-  .more a { text-decoration: none; }
+  /* 記事・ほかのツール：罫線で区切ったリスト */
+  .posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); display: grid; }
+  @media (min-width: 720px) { .posts { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+  .posts a { display: block; height: 100%; padding: 14px 2px; border-bottom: 1px solid var(--line); color: var(--paper); text-decoration: none; font-size: 15px; line-height: 1.65; transition: color .15s; }
+  .posts a:hover { color: var(--guide); }
+  .posts small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; letter-spacing: .01em; }
+  .more { margin: 14px 0 0; font-size: 14px; }
+  .more a { text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+  .more a:hover { text-decoration-color: var(--guide); }
 
-  .about { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
-  .about p { margin: 0 0 10px; }
-  .about p:last-child { margin: 0; }
+  .about { max-width: 40em; }
+  .about p { margin: 0 0 12px; }
+  .about strong { color: var(--paper); font-weight: 600; }
 
-  .site-footer { margin-top: 64px; padding: 24px 0 8px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 12.5px; color: var(--faint); }
+  .site-footer { margin-top: 80px; padding: 24px 0 8px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 13px; color: var(--faint); }
   .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 -10px; }
   .site-footer nav a { color: var(--muted); text-decoration: none; padding: 8px 10px; border-radius: 8px; }
-  .site-footer nav a:hover { color: var(--text); background: var(--surface-2); }
+  .site-footer nav a:hover { color: var(--paper); background: var(--panel); }
   @media (max-width: 519px) { .site-footer { flex-direction: column-reverse; align-items: flex-start; } }
+  @media (prefers-reduced-motion: reduce) { .vf { transition: none; } }
 </style>
 </head>
 <body>
@@ -106,11 +136,15 @@
   </header>
 
   <section class="hero">
-    <h1>動画編集とデザインの<br>「ちょっと面倒」を、すぐ解決。</h1>
-    <p>RatioKit は、動画編集やデザインの作業で役立つ無料の Web ツールと、制作で迷いやすいポイントの解説記事を公開しています。インストール不要で、スマホからもパソコンからも使えます。</p>
+    <div>
+      <h1>動画編集とデザインの<br>「ちょっと面倒」を、<br>すぐ解決。</h1>
+      <p>RatioKit は、動画編集やデザインの作業で役立つ無料の Web ツールと、制作で迷いやすいポイントの解説記事を公開しています。インストール不要で、スマホからもパソコンからも使えます。</p>
+    </div>
+    <div class="viewer" aria-hidden="true"><div class="vf" id="vf"><b id="vfLabel">16:9</b></div></div>
   </section>
 
   <h2 id="apps">ツール</h2>
+  <p class="sub">インストール不要。ブラウザを開くだけで使えます。</p>
   <!-- ツールを追加したら、この <a class="app"> をコピーして並べる -->
   <a class="app" href="https://aspect.hrby.jp.net/">
     <img class="app-icon" src="/favicon.svg" alt="" width="64" height="64">
@@ -118,12 +152,13 @@
       <b>アスペクト比計算ツール</b>
       <span>幅・高さからアスペクト比を自動計算。比率を固定したままの解像度変換や、YouTube・ショート動画・Instagram 向けのプリセット、プレビュー、ワンクリックコピーに対応しています。</span>
     </div>
-    <div class="tags"><i>16:9</i><i>9:16</i><i>4:5</i><i>2.39:1</i><i>解像度変換</i></div>
-    <div class="go">ツールを開く →</div>
+    <div class="go">ツールを開く</div>
   </a>
 
   <h2 id="articles">解説記事</h2>
+  <p class="sub">SNS の投稿サイズや解像度の基本など、制作で迷いやすいポイントをまとめています。</p>
   <ul class="posts">
+    <li><a href="https://aspect.hrby.jp.net/articles/instagram-reels-size/">インスタのリールのサイズと比率</a></li>
     <li><a href="https://aspect.hrby.jp.net/articles/youtube-shorts-resolution/">YouTubeショートの最適な解像度と書き出し設定</a></li>
     <li><a href="https://aspect.hrby.jp.net/articles/instagram-sizes/">Instagram投稿サイズまとめ（フィード・リール・ストーリーズ）</a></li>
     <li><a href="https://aspect.hrby.jp.net/articles/tiktok-video-size/">TikTokの動画サイズと書き出し設定</a></li>
@@ -135,9 +170,10 @@
     <li><a href="https://aspect.hrby.jp.net/articles/davinci-resolve-timeline-resolution/">DaVinci Resolveでタイムライン解像度を変える方法</a></li>
     <li><a href="https://aspect.hrby.jp.net/articles/remove-black-bars/">動画の黒帯が入る原因と消し方</a></li>
   </ul>
-  <p class="more"><a href="https://aspect.hrby.jp.net/articles/">記事一覧を見る →</a></p>
+  <p class="more"><a href="https://aspect.hrby.jp.net/articles/">記事一覧を見る</a></p>
 
   <h2 id="other-tools">運営者のほかのツール</h2>
+  <p class="sub">動画編集とは別ジャンルの、毎日のちょっとした用事に使えるツールです。</p>
   <!-- RatioKit（動画編集・デザイン）とは別ジャンルのツール。同じ運営者（HRBY Tools）のものとして小さく紹介する -->
   <ul class="posts">
     <li><a href="https://rsvp.hrby.jp.net/">出欠確認ツール<small>登録不要・LINEで共有。参加・未定・欠席の集計や会費の集金チェックに</small></a></li>
@@ -148,7 +184,7 @@
 
   <h2 id="about">運営者について</h2>
   <div class="about">
-    <p><strong style="color:var(--text)">RatioKit</strong> は、映像制作やデザインの現場で「毎回調べている」「計算が面倒」と感じる作業を、すぐに片付けられる小さなツールとして公開しているサイトです。運営は <strong style="color:var(--text)">HRBY Tools</strong> です。</p>
+    <p><strong>RatioKit</strong> は、映像制作やデザインの現場で「毎回調べている」「計算が面倒」と感じる作業を、すぐに片付けられる小さなツールとして公開しているサイトです。運営は <strong>HRBY Tools</strong> です。</p>
     <p>RatioKit のツールはすべて無料で、入力した内容はお使いのブラウザの中だけで処理され、サーバーに送信・保存されることはありません（「運営者のほかのツール」は、それぞれのページのプライバシーポリシーをご確認ください）。ご意見・ご要望・不具合のご報告は、お問い合わせフォームからお気軽にお寄せください。</p>
   </div>
 
@@ -161,5 +197,27 @@
     </nav>
   </footer>
 </div>
+<script>
+  // ヒーローの枠：読み込み時に一度だけ比率を巡り、16:9 で止まる
+  (() => {
+    const vf = document.getElementById('vf'), label = document.getElementById('vfLabel');
+    const box = vf.parentElement;
+    const steps = [[16,9,'16:9'],[9,16,'9:16'],[4,5,'4:5'],[1,1,'1:1'],[2.39,1,'2.39:1'],[16,9,'16:9']];
+    const fit = ([w, h]) => {
+      const maxW = box.clientWidth - 72, maxH = box.clientHeight - 64;
+      const k = Math.min(maxW / w, maxH / h);
+      vf.style.width = w * k + 'px'; vf.style.height = h * k + 'px';
+    };
+    let i = 0;
+    const show = n => { fit(steps[n]); label.textContent = steps[n][2]; };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { show(steps.length - 1); }
+    else {
+      show(0);
+      const t = setInterval(() => { i++; show(i); if (i >= steps.length - 1) clearInterval(t); }, 950);
+    }
+    addEventListener('resize', () => fit(steps[Math.min(i, steps.length - 1)]));
+  })();
+</script>
 </body>
 </html>
